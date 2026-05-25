@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Dear Meghpriyo ✨</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        :root {
+            --primary-dark: #0d081f;
+            --violet-glow: #1a1235;
+            --accent-gold: #d4af37;
+            --gold-bright: #ffd700;
+            --glass-bg: rgba(26, 18, 53, 0.55);
+            --glass-border: rgba(212, 175, 55, 0.2);
+            --shadow-premium: 0 30px 60px rgba(0, 0, 0, 0.6), 0 0 40px rgba(26, 18, 53, 0.3);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            background: radial-gradient(circle at center, var(--violet-glow) 0%, var(--primary-dark) 100%);
+            min-height: 100vh;
+            font-family: 'Inter', sans-serif;
+            color: #f3f0f7;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Animation Canvas Surface */
+        #ambientCanvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .container { 
+            max-width: 800px; 
+            margin: 0 auto; 
+            padding: 60px 20px; 
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 { 
+            text-align: center; 
+            font-family: 'Cinzel', serif;
+            font-weight: 400;
+            color: var(--gold-bright); 
+            font-size: clamp(2.2rem, 5vw, 3.2rem); 
+            margin: 20px 0 50px;
+            letter-spacing: 4px;
+            background: linear-gradient(135deg, #ffd700 0%, #ffb6c1 50%, #c1a3ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 4px 20px rgba(255, 215, 0, 0.15);
+        }
+
+        /* Sophisticated Luxury Glassmorphic Containers */
+        .letter-container, .video-wrapper {
+            background: var(--glass-bg);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 50px 40px;
+            box-shadow: var(--shadow-premium);
+            margin-bottom: 50px;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .letter-container::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+        }
+        
+        .letter-container:hover, .video-wrapper:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 40px 80px rgba(0, 0, 0, 0.8), 0 0 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .letter { 
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.55rem; 
+            line-height: 1.9; 
+            color: #eadef7; 
+            white-space: pre-wrap; /* Better modern line break standard handling */
+            font-weight: 400;
+            letter-spacing: 0.3px;
+        }
+
+        /* Styled video player container */
+        .video-wrapper { padding: 16px; border-radius: 24px; }
+        .video-container {
+            position: relative;
+            padding-top: 56.25%;
+            overflow: hidden;
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
+
+        /* Elegant Luxury Button styling */
+        .surprise-button {
+            display: block; 
+            margin: 50px auto;
+            background: linear-gradient(135deg, #aa7c11 0%, #d4af37 100%);
+            color: #100a24;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+            padding: 18px 45px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.25);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .surprise-button::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 100%; height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: all 0.6s ease;
+        }
+
+        .surprise-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.4);
+            background: linear-gradient(135deg, #d4af37 0%, #f3e5ab 100%);
+        }
+        
+        .surprise-button:hover::before { left: 100%; }
+
+        /* Heart Confession Button Section */
+        .confession-section { text-align: center; margin: 90px 0 30px; }
+        .confession-btn {
+            font-family: 'Inter', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+            padding: 16px 50px; 
+            font-size: 0.85rem; 
+            background: transparent;
+            color: #bfaecf; 
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50px; 
+            cursor: pointer;
+            backdrop-filter: blur(5px);
+            -webkit-backdrop-filter: blur(5px);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .confession-btn:hover {
+            border-color: var(--accent-gold);
+            color: var(--gold-bright);
+            background: rgba(255, 255, 255, 0.02);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.1);
+        }
+
+        /* Premium Modal Overlays */
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(10, 6, 22, 0.7); 
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            display: flex; justify-content: center; align-items: center;
+            opacity: 0; visibility: hidden; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); z-index: 1000;
+        }
+        .modal-overlay.active { opacity: 1; visibility: visible; }
+
+        .modal {
+            background: rgba(20, 14, 40, 0.85);
+            width: 92%; max-width: 580px;
+            border-radius: 28px; padding: 45px 35px;
+            max-height: 80vh; overflow-y: auto;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 40px 90px rgba(0,0,0,0.8);
+            transform: scale(0.9) translateY(30px); 
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+        .modal-overlay.active .modal { transform: scale(1) translateY(0); }
+
+        /* Playlist Interface minimalism */
+        .playlist-item {
+            display: flex; align-items: center; padding: 18px; margin-bottom: 16px;
+            background: rgba(255, 255, 255, 0.03); 
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 18px; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .playlist-item:hover { 
+            background: rgba(255, 255, 255, 0.07); 
+            border-color: rgba(212, 175, 55, 0.3);
+            transform: scale(1.02);
+        }
+        .playlist-item img { width: 62px; height: 62px; border-radius: 12px; object-fit: cover; margin-right: 20px; }
+        
+        .play-btn {
+            background: rgba(212, 175, 55, 0.1); border: none; width: 42px; height: 42px; 
+            border-radius: 50%; color: var(--accent-gold); cursor: pointer;
+            display: flex; align-items: center; justify-content: center; font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+        .playlist-item:hover .play-btn {
+            background: linear-gradient(135deg, #aa7c11 0%, #d4af37 100%);
+            color: #100a24;
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Elegant Music floating control token */
+        .music-controls {
+            position: fixed; bottom: 35px; right: 35px;
+            background: rgba(26, 18, 53, 0.8); width: 55px; height: 55px;
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 18px; color: var(--accent-gold);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            cursor: pointer; z-index: 200; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .music-controls:hover { transform: scale(1.1); border-color: rgba(212,175,55,0.5); color: var(--gold-bright); }
+
+        /* Custom subtle cursor typing highlight */
+        .typed-cursor { color: var(--accent-gold); font-weight: 200; }
+
+        /* Skeleton Animation keyframes setup */
+        @keyframes luxuryPulse {
+            0% { opacity: 0.3; }
+            50% { opacity: 0.6; }
+            100% { opacity: 0.3; }
+        }
+        .skeleton-loader {
+            animation: luxuryPulse 1.8s ease-in-out infinite;
+        }
+
+        @media (max-width: 600px) {
+            .container { padding: 40px 15px; }
+            .letter-container, .modal { padding: 35px 20px; }
+            .letter { font-size: 1.35rem; }
+            .playlist-item { padding: 12px; }
+            .playlist-item img { width: 50px; height: 50px; margin-right: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="ambientCanvas"></canvas>
+
+    <div class="container">
+        <h1>For My Dear Meghpriyo</h1>
+
+        <div class="letter-container">
+            <div class="letter" id="typed-text"></div>
+        </div>
+
+        <div class="video-wrapper">
+            <div class="video-container">
+                <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_HERE" frameborder="0" allowfullscreen></iframe>
+            </div>
+        </div>
+
+        <button class="surprise-button" id="surprise-button">
+            Open Little Fvrt 🎁
+        </button>
+
+        <div class="confession-section">
+            <button class="confession-btn" onclick="goToHeart()">
+                My Confession <i class="fa-regular fa-heart" style="margin-left: 8px;"></i>
+            </button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <button style="position:absolute; top:25px; right:25px; font-size:24px; background:none; border:none; cursor:pointer; color:rgba(255,255,255,0.4);" id="modal-close">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h2 style="text-align:center; font-family:'Cinzel', serif; font-weight: 400; font-size:1.6rem; color:var(--gold-bright); margin-bottom:35px; letter-spacing: 1px;">Our Shared Soundtracks</h2>
+            <div class="playlist" id="playlist"></div>
+        </div>
+    </div>
+
+    <div class="music-controls" id="music-toggle">
+        <i class="fas fa-volume-up" id="music-icon"></i>
+    </div>
+
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/typed.js/2.0.12/typed.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/canvas-confetti/1.9.3/confetti.browser.min.js"></script>
+
+    <script>
+    let player;
+
+    const songs = [
+        { title: "Tu Hain Toh", artist: "Darshan Raval", videoId: "7E3xekt0QFc" },
+        { title: "Ishq Hai", artist: "Arijit Singh", videoId: "jg2a6C7Mkek" },
+        { title: "Majhe Majhe Tobo", artist: "Arindom", videoId: "3LOlrM6BA5w" },
+        { title: "Tujhse Naraz Nahi Zindagi", artist: "Sanam", videoId: "f7oXv0p8f6Y" }
+    ];
+
+    // HTML5 Luxury Canvas Background Engine System Setup
+    const canvasContext = document.getElementById("ambientCanvas");
+    const ctx = canvasContext.getContext("2d");
+    let runtimeActiveParticleArray = [];
+
+    function equalizeCanvasLayoutBoundaries() {
+        canvasContext.width = window.innerWidth;
+        canvasContext.height = window.innerHeight;
+    }
+    window.addEventListener("resize", equalizeCanvasLayoutBoundaries);
+    equalizeCanvasLayoutBoundaries();
+
+    class CelestialParticle {
+        constructor() {
+            this.x = Math.random() * canvasContext.width;
+            this.y = canvasContext.height + 10;
+            this.size = Math.random() * 1.5 + 0.3;
+            this.speedX = Math.random() * 0.3 - 0.15;
+            this.speedY = -(Math.random() * 0.4 + 0.15);
+            this.lifeSpan = Math.random() * 250 + 150;
+            this.currentAlpha = 1;
+            const tonePaletteColors = ["#ffd700", "#ffb6c1", "#eadef7", "#ffffff"];
+            this.assignedHexColor = tonePaletteColors[Math.floor(Math.random() * tonePaletteColors.length)];
+        }
+        updateKinematics() {
+            this.x += this.speedX;
+            this.y += this.speedY;
+            this.lifeSpan--;
+            this.currentAlpha = Math.max(0, this.lifeSpan / 200);
+        }
+        renderGraphics() {
+            ctx.save();
+            ctx.globalAlpha = this.currentAlpha;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = this.assignedHexColor;
+            ctx.fill();
+            ctx.restore();
+        }
+    }
+
+    function executionAnimationLoopPipeline() {
+        ctx.clearRect(0, 0, canvasContext.width, canvasContext.height);
+        if (runtimeActiveParticleArray.length < 60 && Math.random() < 0.1) {
+            runtimeActiveParticleArray.push(new CelestialParticle());
+        }
+        for (let idx = runtimeActiveParticleArray.length - 1; idx >= 0; idx--) {
+            const item = runtimeActiveParticleArray[idx];
+            item.updateKinematics();
+            item.renderGraphics();
+            if (item.lifeSpan <= 0) {
+                runtimeActiveParticleArray.splice(idx, 1);
+            }
+        }
+        requestAnimationFrame(executionAnimationLoopPipeline);
+    }
+    requestAnimationFrame(executionAnimationLoopPipeline);
+
+
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('hidden-player', {
+            height: '0',
+            width: '0',
+            videoId: songs[0].videoId,
+            playerVars: { 'autoplay': 1, 'loop': 1, 'playlist': songs[0].videoId }
+        });
+    }
+
+    function playSong(videoId) {
+        if (player) player.loadVideoById(videoId);
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+        const letterContent = `My dear Meghpriyo,
+
+Happy Birthday ✨
+
+I don’t really know the perfect way to say all of this, but maybe your birthday is the right moment to finally be honest about how special you’ve become to me.
+
+You are one of those rare people whose presence quietly makes everything feel lighter and happier. The way you talk, the way you care, the way you exist so naturally — somehow it all stayed in my mind longer than I expected. And little by little, without even realizing it, I started liking you more than I should probably admit.
+
+I appreciate you for being yourself. For your kindness, your energy, your smile, and even the little things you probably don’t notice about yourself. You have this beautiful way of making people feel comfortable and seen, and honestly, that’s one of the reasons I fell for you.
+
+So today, on your birthday, I just wanted to confess something simple but real:
+
+I like you. More than just casually. More than just “a little crush.”
+
+Maybe this message surprises you, maybe it doesn’t. But I didn’t want to keep my feelings hidden anymore without telling you how genuinely important you are to me.
+
+No matter what happens after this, I hope this year brings you happiness, success, peace, and all the love you deserve. Because someone like you deserves beautiful things in life.
+
+And secretly… I hope someday I can become one of those beautiful things too. 🤍
+
+Happy Birthday again.`;
+
+        new Typed('#typed-text', {
+            strings: [letterContent],
+            typeSpeed: 30,
+            showCursor: true,
+            cursorChar: '✍'
+        });
+
+        const hiddenDiv = document.createElement('div');
+        hiddenDiv.id = 'hidden-player';
+        hiddenDiv.style.display = 'none';
+        document.body.appendChild(hiddenDiv);
+
+        document.getElementById('surprise-button').addEventListener('click', () => {
+            document.getElementById('modal-overlay').classList.add('active');
+            
+            // Luxury Customized Gold & Pastel Confetti burst
+            var count = 200;
+            var defaults = { origin: { y: 0.7 }, colors: ['#ffd700', '#d4af37', '#eadef7', '#ffffff', '#ffb6c1'] };
+
+            function fire(particleRatio, opts) {
+              confetti(Object.assign({}, defaults, opts, {
+                particleCount: Math.floor(count * particleRatio)
+              }));
+            }
+
+            fire(0.25, { spread: 26, startVelocity: 55 });
+            fire(0.2, { spread: 60 });
+            fire(0.35, { spread: 100, decay: 0.91, scalar: 0.8 });
+            fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
+            fire(0.1, { spread: 120, startVelocity: 45 });
+
+            setTimeout(() => playSong(songs[0].videoId), 600);
+        });
+
+        document.getElementById('modal-close').addEventListener('click', () => {
+            document.getElementById('modal-overlay').classList.remove('active');
+        });
+
+        document.getElementById('modal-overlay').addEventListener('click', (e) => {
+            if(e.target.id === 'modal-overlay') {
+                document.getElementById('modal-overlay').classList.remove('active');
+            }
+        });
+
+        const playlistEl = document.getElementById('playlist');
+        songs.forEach(song => {
+            const div = document.createElement('div');
+            div.className = 'playlist-item';
+            div.innerHTML = `
+                <div style="position: relative; width: 60px; height: 60px; margin-right: 20px; flex-shrink: 0;">
+                    <div class="skeleton-loader" style="position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(255,255,255,0.05); border-radius: 12px; z-index: 1;"></div>
+                    <img src="https://img.youtube.com/vi/${song.videoId}/hqdefault.jpg" 
+                         style="position: absolute; top:0; left:0; width: 100%; height: 100%; border-radius: 12px; object-fit: cover; z-index: 2; transition: transform 0.3s ease;"
+                         onload="this.previousElementSibling.style.display='none';">
+                </div>
+                <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center;">
+                    <div style="font-weight: 500; font-size: 1.05rem; color: #f3f0f7; letter-spacing: 0.3px;">${song.title}</div>
+                    <div style="color: #a49cb5; font-size: 0.88rem; margin-top: 4px; font-weight: 300;">${song.artist}</div>
+                </div>
+                <button class="play-btn">
+                    <i class="fa-solid fa-play" style="margin-left: 2px;"></i>
+                </button>
+            `;
+            
+            div.querySelector('.play-btn').addEventListener('click', () => playSong(song.videoId));
+            playlistEl.appendChild(div);
+        });
+
+        let isPlaying = true;
+        document.getElementById('music-toggle').addEventListener('click', () => {
+            isPlaying = !isPlaying;
+            const icon = document.getElementById('music-icon');
+            icon.classList.toggle('fa-volume-up', isPlaying);
+            icon.classList.toggle('fa-volume-mute', !isPlaying);
+            if (player) isPlaying ? player.playVideo() : player.pauseVideo();
+        });
+    });
+
+    function goToHeart() {
+        window.location.href = "heart.html";
+    }
+    </script>
+</body>
+</html>
