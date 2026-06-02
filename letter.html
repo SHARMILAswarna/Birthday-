@@ -33,7 +33,6 @@
             position: relative;
         }
 
-        /* Ambient Animation Canvas Surface */
         #ambientCanvas {
             position: fixed;
             top: 0;
@@ -66,7 +65,6 @@
             text-shadow: 0 4px 20px rgba(255, 215, 0, 0.15);
         }
 
-        /* Sophisticated Luxury Glassmorphic Containers */
         .letter-container, .video-wrapper {
             background: var(--glass-bg);
             backdrop-filter: blur(25px);
@@ -99,12 +97,11 @@
             font-size: 1.55rem; 
             line-height: 1.9; 
             color: #eadef7; 
-            white-space: pre-wrap; /* Better modern line break standard handling */
+            white-space: pre-wrap; 
             font-weight: 400;
             letter-spacing: 0.3px;
         }
 
-        /* Styled video player container */
         .video-wrapper { padding: 16px; border-radius: 24px; }
         .video-container {
             position: relative;
@@ -116,7 +113,6 @@
         }
         .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: none; }
 
-        /* Elegant Luxury Button styling */
         .surprise-button {
             display: block; 
             margin: 50px auto;
@@ -153,7 +149,6 @@
         
         .surprise-button:hover::before { left: 100%; }
 
-        /* Heart Confession Button Section */
         .confession-section { text-align: center; margin: 90px 0 30px; }
         .confession-btn {
             font-family: 'Inter', sans-serif;
@@ -179,7 +174,6 @@
             box-shadow: 0 10px 25px rgba(212, 175, 55, 0.1);
         }
 
-        /* Premium Modal Overlays */
         .modal-overlay {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
             background: rgba(10, 6, 22, 0.7); 
@@ -203,7 +197,6 @@
         }
         .modal-overlay.active .modal { transform: scale(1) translateY(0); }
 
-        /* Playlist Interface minimalism */
         .playlist-item {
             display: flex; align-items: center; padding: 18px; margin-bottom: 16px;
             background: rgba(255, 255, 255, 0.03); 
@@ -215,6 +208,13 @@
             border-color: rgba(212, 175, 55, 0.3);
             transform: scale(1.02);
         }
+        
+        /* Highlight styling for current active track */
+        .playlist-item.active-track {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: var(--accent-gold);
+        }
+        
         .playlist-item img { width: 62px; height: 62px; border-radius: 12px; object-fit: cover; margin-right: 20px; }
         
         .play-btn {
@@ -223,13 +223,12 @@
             display: flex; align-items: center; justify-content: center; font-size: 0.95rem;
             transition: all 0.3s;
         }
-        .playlist-item:hover .play-btn {
+        .playlist-item:hover .play-btn, .playlist-item.active-track .play-btn {
             background: linear-gradient(135deg, #aa7c11 0%, #d4af37 100%);
             color: #100a24;
             box-shadow: 0 5px 15px rgba(212, 175, 55, 0.3);
         }
 
-        /* Elegant Music floating control token */
         .music-controls {
             position: fixed; bottom: 35px; right: 35px;
             background: rgba(26, 18, 53, 0.8); width: 55px; height: 55px;
@@ -241,10 +240,8 @@
         }
         .music-controls:hover { transform: scale(1.1); border-color: rgba(212,175,55,0.5); color: var(--gold-bright); }
 
-        /* Custom subtle cursor typing highlight */
         .typed-cursor { color: var(--accent-gold); font-weight: 200; }
 
-        /* Skeleton Animation keyframes setup */
         @keyframes luxuryPulse {
             0% { opacity: 0.3; }
             50% { opacity: 0.6; }
@@ -276,7 +273,7 @@
 
         <div class="video-wrapper">
             <div class="video-container">
-                <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID_HERE" frameborder="0" allowfullscreen></iframe>
+                <iframe src="https://www.youtube.com/embed/nAw2ooeubSQ" frameborder="0" allowfullscreen></iframe>
             </div>
         </div>
 
@@ -311,15 +308,22 @@
 
     <script>
     let player;
+    let currentSongIndex = 0;
+    let isPlaying = false; // Starts muted/paused until user interaction occurs
 
     const songs = [
-        { title: "Tu Hain Toh", artist: "Darshan Raval", videoId: "7E3xekt0QFc" },
-        { title: "Ishq Hai", artist: "Arijit Singh", videoId: "jg2a6C7Mkek" },
-        { title: "Majhe Majhe Tobo", artist: "Arindom", videoId: "3LOlrM6BA5w" },
-        { title: "Tujhse Naraz Nahi Zindagi", artist: "Sanam", videoId: "f7oXv0p8f6Y" }
+        { title: "Happy Birthday (Piano)", artist: "Instrumental", videoId: "nAw2ooeubSQ" },
+        { title: "Itna Na Mujhse Tu Pyar", artist: "Lata & Talat Mahmood", videoId: "ETbFRFB3krE" },
+        { title: "Hum Tere Pyar Mein", artist: "Lata Mangeshkar", videoId: "jTcbNZnzXQA" },
+        { title: "Ishq Hai", artist: "Anurag Saikia", videoId: "BcSejVIxB0E" },
+        { title: "Tu Hain Toh", artist: "Hunny, Bunny, Sagar", videoId: "TVbI55pDdaI" },
+        { title: "Hey Shokha", artist: "Somlata & Arindom", videoId: "UpxTJXxTJJ0" },
+        { title: "Long Distance Love", artist: "Coke Studio Bangla", videoId: "sqJ2QhjBQaw" },
+        { title: "Gaa Chuye Bolo", artist: "Tanjib & Abanti", videoId: "3-sTFakVb1g" },
+        { title: "Aaj Se Teri", artist: "Arijit Singh", videoId: "9AnQfT1rr64" }
     ];
 
-    // HTML5 Luxury Canvas Background Engine System Setup
+    // Canvas Particles
     const canvasContext = document.getElementById("ambientCanvas");
     const ctx = canvasContext.getContext("2d");
     let runtimeActiveParticleArray = [];
@@ -377,42 +381,79 @@
     }
     requestAnimationFrame(executionAnimationLoopPipeline);
 
-
+    // YouTube API Setup
     function onYouTubeIframeAPIReady() {
         player = new YT.Player('hidden-player', {
             height: '0',
             width: '0',
             videoId: songs[0].videoId,
-            playerVars: { 'autoplay': 1, 'loop': 1, 'playlist': songs[0].videoId }
+            playerVars: { 
+                'autoplay': 0, // Keeps it unblocked by default browser engine security
+                'loop': 0, 
+                'controls': 0,
+                'playlist': ''
+            },
+            events: {
+                'onStateChange': onPlayerStateChange
+            }
         });
     }
 
-    function playSong(videoId) {
-        if (player) player.loadVideoById(videoId);
+    // Handles playing next song automatically when current song ends
+    function onPlayerStateChange(event) {
+        if (event.data === YT.PlayerState.ENDED) {
+            nextSong();
+        }
+    }
+
+    function playSong(videoId, index) {
+        if (!player) return;
+        
+        if (index !== undefined) {
+            currentSongIndex = index;
+        } else {
+            currentSongIndex = songs.findIndex(s => s.videoId === videoId);
+        }
+
+        player.loadVideoById(videoId);
+        isPlaying = true;
+        updateUIControls(true);
+        highlightActiveTrack();
+    }
+
+    function nextSong() {
+        currentSongIndex = (currentSongIndex + 1) % songs.length;
+        playSong(songs[currentSongIndex].videoId, currentSongIndex);
+    }
+
+    // Dynamic UI Styling updates for modern consistency
+    function updateUIControls(shouldPlay) {
+        const icon = document.getElementById('music-icon');
+        if (shouldPlay) {
+            icon.classList.remove('fa-volume-mute');
+            icon.classList.add('fa-volume-up');
+        } else {
+            icon.classList.remove('fa-volume-up');
+            icon.classList.add('fa-volume-mute');
+        }
+    }
+
+    function highlightActiveTrack() {
+        const items = document.querySelectorAll('.playlist-item');
+        items.forEach((item, idx) => {
+            if (idx === currentSongIndex) {
+                item.classList.add('active-track');
+                // Change current inner active icon to pause visual indicators if desired
+                item.querySelector('.play-btn i').className = "fa-solid fa-music";
+            } else {
+                item.classList.remove('active-track');
+                item.querySelector('.play-btn i').className = "fa-solid fa-play";
+            }
+        });
     }
 
     document.addEventListener('DOMContentLoaded', function() {
-        const letterContent = `My dear Meghpriyo,
-
-Happy Birthday ✨
-
-I don’t really know the perfect way to say all of this, but maybe your birthday is the right moment to finally be honest about how special you’ve become to me.
-
-You are one of those rare people whose presence quietly makes everything feel lighter and happier. The way you talk, the way you care, the way you exist so naturally — somehow it all stayed in my mind longer than I expected. And little by little, without even realizing it, I started liking you more than I should probably admit.
-
-I appreciate you for being yourself. For your kindness, your energy, your smile, and even the little things you probably don’t notice about yourself. You have this beautiful way of making people feel comfortable and seen, and honestly, that’s one of the reasons I fell for you.
-
-So today, on your birthday, I just wanted to confess something simple but real:
-
-I like you. More than just casually. More than just “a little crush.”
-
-Maybe this message surprises you, maybe it doesn’t. But I didn’t want to keep my feelings hidden anymore without telling you how genuinely important you are to me.
-
-No matter what happens after this, I hope this year brings you happiness, success, peace, and all the love you deserve. Because someone like you deserves beautiful things in life.
-
-And secretly… I hope someday I can become one of those beautiful things too. 🤍
-
-Happy Birthday again.`;
+        const letterContent = `My dear Meghpriyo,\n\nHappy Birthday ✨\n\nI don’t really know the perfect way to say all of this, but maybe your birthday is the right moment to finally be honest about how special you’ve become to me.\n\nYou are one of those rare people whose presence quietly makes everything feel lighter and happier. The way you talk, the way you care, the way you exist so naturally — somehow it all stayed in my mind longer than I expected. And little by little, without even realizing it, I started liking you more than I should probably admit.\n\nI appreciate you for being yourself. For your kindness, your energy, your smile, and even the little things you probably don’t notice about yourself. You have this beautiful way of making people feel comfortable and seen, and honestly, that’s one of the reasons I fell for you.\n\nSo today, on your birthday, I just wanted to confess something simple but real:\n\nI like you. More than just casually. More than just “a little crush.”\n\nMaybe this message surprises you, maybe it doesn’t. But I didn’t want to keep my feelings hidden anymore without telling you how genuinely important you are to me.\n\nNo matter what happens after this, I hope this year brings you happiness, success, peace, and all the love you deserve. Because someone like you deserves beautiful things in life.\n\nAnd secretly… I hope someday I can become one of those beautiful things too. 🤍\n\nHappy Birthday again.`;
 
         new Typed('#typed-text', {
             strings: [letterContent],
@@ -421,15 +462,16 @@ Happy Birthday again.`;
             cursorChar: '✍'
         });
 
+        // Appending the hidden background frame structure dynamically
         const hiddenDiv = document.createElement('div');
         hiddenDiv.id = 'hidden-player';
         hiddenDiv.style.display = 'none';
         document.body.appendChild(hiddenDiv);
 
+        // Surprise & Activation Button click event
         document.getElementById('surprise-button').addEventListener('click', () => {
             document.getElementById('modal-overlay').classList.add('active');
             
-            // Luxury Customized Gold & Pastel Confetti burst
             var count = 200;
             var defaults = { origin: { y: 0.7 }, colors: ['#ffd700', '#d4af37', '#eadef7', '#ffffff', '#ffb6c1'] };
 
@@ -445,7 +487,8 @@ Happy Birthday again.`;
             fire(0.1, { spread: 120, startVelocity: 25, decay: 0.92, scalar: 1.2 });
             fire(0.1, { spread: 120, startVelocity: 45 });
 
-            setTimeout(() => playSong(songs[0].videoId), 600);
+            // User Interaction verified: Safe to override browser restrictions and play
+            setTimeout(() => playSong(songs[currentSongIndex].videoId, currentSongIndex), 600);
         });
 
         document.getElementById('modal-close').addEventListener('click', () => {
@@ -458,8 +501,9 @@ Happy Birthday again.`;
             }
         });
 
+        // Loop array and append lists with index configurations
         const playlistEl = document.getElementById('playlist');
-        songs.forEach(song => {
+        songs.forEach((song, index) => {
             const div = document.createElement('div');
             div.className = 'playlist-item';
             div.innerHTML = `
@@ -478,17 +522,28 @@ Happy Birthday again.`;
                 </button>
             `;
             
-            div.querySelector('.play-btn').addEventListener('click', () => playSong(song.videoId));
+            // Pass index parameters through tracking functions cleanly
+            div.querySelector('.play-btn').addEventListener('click', (e) => {
+                e.stopPropagation();
+                playSong(song.videoId, index);
+            });
+            
+            // Allowing whole row selection to build premium experience layout
+            div.addEventListener('click', () => playSong(song.videoId, index));
             playlistEl.appendChild(div);
         });
 
-        let isPlaying = true;
+        // Main corner layout mute button implementation toggle logic
         document.getElementById('music-toggle').addEventListener('click', () => {
+            if (!player) return;
             isPlaying = !isPlaying;
-            const icon = document.getElementById('music-icon');
-            icon.classList.toggle('fa-volume-up', isPlaying);
-            icon.classList.toggle('fa-volume-mute', !isPlaying);
-            if (player) isPlaying ? player.playVideo() : player.pauseVideo();
+            updateUIControls(isPlaying);
+            if (isPlaying) {
+                player.playVideo();
+                highlightActiveTrack();
+            } else {
+                player.pauseVideo();
+            }
         });
     });
 
